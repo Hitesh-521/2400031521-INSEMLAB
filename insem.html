@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Branching & Merge Conflict Resolution</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    h1, h2 {
+      color: #58a6ff;
+    }
+    code, pre {
+      background: #161b22;
+      color: #9cdcfe;
+      padding: 10px;
+      border-radius: 8px;
+      display: block;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .note {
+      background: #21262d;
+      padding: 10px;
+      border-left: 4px solid #58a6ff;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧩 Git Branching & Merge Conflict Resolution</h1>
+  <p>
+    Two developers (Alice and Bob) are working on the same file <strong>App.js</strong> 
+    in separate branches (<em>feature1</em> and <em>feature2</em>). Both modify the same function.
+    Here's how to create branches, make conflicting changes, and resolve them manually.
+  </p>
+
+  <h2>Step 1: Initialize a Git Repository</h2>
+  <pre><code>mkdir git-merge-conflict-demo
+cd git-merge-conflict-demo
+git init</code></pre>
+
+  <h2>Step 2: Create Initial File</h2>
+  <pre><code>echo "function greet() {
+  console.log('Hello World');
+}" > App.js
+
+git add App.js
+git commit -m "Initial commit with greet() function"</code></pre>
+
+  <h2>Step 3: Create Alice’s Branch (feature1)</h2>
+  <pre><code>git checkout -b feature1</code></pre>
+
+  <p>Edit <strong>App.js</strong> as Alice:</p>
+  <pre><code>function greet() {
+  console.log('Hello from Alice!');
+}</code></pre>
+
+  <pre><code>git add App.js
+git commit -m "Alice updates greet() message"</code></pre>
+
+  <h2>Step 4: Create Bob’s Branch (feature2)</h2>
+  <pre><code>git checkout main
+git checkout -b feature2</code></pre>
+
+  <p>Edit <strong>App.js</strong> as Bob:</p>
+  <pre><code>function greet() {
+  console.log('Hello from Bob!');
+}</code></pre>
+
+  <pre><code>git add App.js
+git commit -m "Bob updates greet() message"</code></pre>
+
+  <h2>Step 5: Merge Branches into main</h2>
+  <pre><code>git checkout main
+git merge feature1  # Merges cleanly
+git merge feature2  # Causes conflict!</code></pre>
+
+  <h2>Step 6: Conflict in App.js</h2>
+  <pre><code>function greet() {
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+  console.log('Hello from Alice!');
+=======
+  console.log('Hello from Bob!');
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature2
+}</code></pre>
+
+  <div class="note">
+    ⚠️ Conflict detected! Git can’t decide which version to keep.
+  </div>
+
+  <h2>Step 7: Resolve Conflict Manually</h2>
+  <p>Combine both changes manually:</p>
+  <pre><code>function greet() {
+  console.log('Hello from Alice and Bob!');
+}</code></pre>
+
+  <pre><code>git add App.js
+git commit -m "Resolved merge conflict between feature1 and feature2"</code></pre>
+
+  <h2>✅ Final State</h2>
+  <pre><code>function greet() {
+  console.log('Hello from Alice and Bob!');
+}</code></pre>
+
+  <p>Now both developers’ work is successfully merged!</p>
+
+  <hr>
+  <p><em>Created by: Your Name</em></p>
+</body>
+</html>
